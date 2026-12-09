@@ -387,6 +387,8 @@
   .plan li .m.y{background:var(--teal-bg);color:var(--teal-d)}
   .plan li .m.n{background:var(--paper-2);color:#B5B0A5}
   .plan li.off{color:#9D988D}
+  .freeband{max-width:880px;margin:0 auto 26px;padding:14px 20px;border-radius:14px;background:var(--accent-soft,#e7f7f2);border:1px solid color-mix(in srgb,#00a884 30%,transparent);font-size:15.5px;line-height:1.65;text-align:center}
+  .freeband b{color:#0B5D57}
   .plan .foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
   .providers{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
   .prow{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
@@ -555,7 +557,7 @@
     <div class="trust">
       <span><svg class="isvg" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>不会替你发消息</span>
       <span><svg class="isvg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>没有 Parley 服务器</span>
-      <span><svg class="isvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>免费基础版可用</span>
+      <span><svg class="isvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>插件不收费 · AI 费用直接付给厂商</span>
     </div>
   </div>
   <div class="browser" aria-hidden="true">
@@ -604,6 +606,7 @@
         <ul class="points">
           <li>改过的词有<b>底色</b>，鼠标放上去能看到原来的直译和改的原因</li>
           <li>「根据上下文矫正了 N 处」点开，是每处改动的清单</li>
+          <li>只有聊天里有原话能证明直译不对时才改；单纯润色不算矫正，不会给你凑数</li>
           <li>觉得改得不对：<b>「看直译」</b>对比，或<b>「撤销矫正」</b>直接显示直译</li>
           <li><b>数字、价格、型号、日期不会被改</b></li>
         </ul>
@@ -866,6 +869,9 @@
     <h2>一分钱不花也能用，要更准就连接 AI</h2>
     <p class="lead">新手引导里二选一，以后随时在设置里换。</p>
   </div>
+  <div class="freeband reveal">
+    <b>Parley 不收费。</b>没有订阅、不卖额度、不在 AI 费用上加价。连接 AI 时，你用自己在 DeepSeek、通义千问、OpenAI 等厂商申请的 Key，<b>厂商按用量直接向你收费，钱不经过 Parley</b>，我们也拿不到你的 Key。
+  </div>
   <div class="plans reveal">
     <div class="plan">
       <h3>免费基础版</h3>
@@ -886,8 +892,8 @@
     <div class="plan rec">
       <span class="ptag">推荐 · 功能全</span>
       <h3>连接 AI</h3>
-      <div class="price">按用量 <small>翻一条通常不到 1 分钱</small></div>
-      <div class="need">用你自己在 AI 服务商申请的 API Key，费用直接付给服务商</div>
+      <div class="price">按用量付给 AI 厂商 <small>翻一条通常不到 1 分钱</small></div>
+      <div class="need">用你自己在 AI 服务商申请的 API Key，费用直接付给服务商；Parley 不收费、不加价</div>
       <ul>
         <li><span class="m y">✓</span>翻译对方消息和你的回复</li>
         <li><span class="m y">✓</span>内容只在翻译时发给你选的服务商</li>
@@ -904,7 +910,7 @@
   <div class="providers reveal">
     <div class="prow"><span class="k">在中国大陆</span><div class="pchips"><span class="r">通义千问（默认）</span><span class="r">DeepSeek</span><span>便宜、国内直连</span></div></div>
     <div class="prow"><span class="k">在海外</span><div class="pchips"><span class="r">OpenAI</span><span class="r">Gemini</span><span class="r">Claude</span></div></div>
-    <div class="prow"><span class="k">全部支持</span><div class="pchips"><span>通义千问</span><span>DeepSeek</span><span>Kimi</span><span>智谱</span><span>豆包</span><span>小米 MiMo</span><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>Mistral</span><span>Groq</span><span>xAI</span><span>OpenRouter</span><span>自定义（公司网关 / 本地 Ollama）</span></div></div>
+    <div class="prow"><span class="k">全部支持</span><div class="pchips"><span>通义千问</span><span>DeepSeek</span><span>Kimi</span><span>智谱</span><span>豆包</span><span>小米 MiMo</span><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>Mistral</span><span>Groq</span><span>Grok（xAI）</span><span>OpenRouter</span><span>自定义（公司网关 / 本地 Ollama）</span></div></div>
   </div>
 </section>
 
@@ -996,6 +1002,7 @@
   </div>
   <div class="faq reveal">
     <details class="q" open><summary>填了 Key，WhatsApp 里没有「译」按钮？<span class="chev">⌄</span></summary><div class="a">刷新一下 WhatsApp 页面（装好或更新插件后要刷新一次）。和「我的语言」一样的消息不会出「译」。</div></details>
+    <details class="q"><summary>Parley 收费吗？<span class="chev">⌄</span></summary><div class="a">不收费。没有订阅、不卖额度、不在 AI 费用上加价。免费基础版完全不花钱；连接 AI 时，费用由你选的 AI 厂商按用量直接收（从你在厂商的账户扣），钱不经过 Parley。Gemini、Groq、智谱 glm-4.7-flash 还有免费额度。</div></details>
     <details class="q"><summary>提示「Key 错误」或「余额不足」？<span class="chev">⌄</span></summary><div class="a">去服务商控制台检查 Key 是否复制完整、账户有没有余额。通义千问、Kimi 的 Key 分国内和国际，要和地区选项对应。</div></details>
     <details class="q"><summary>提示「模型名不对」？<span class="chev">⌄</span></summary><div class="a">点这家服务商的「测试」，Parley 会自动查你的 Key 能用哪些模型并换上。</div></details>
     <details class="q"><summary>免费基础版第一次翻译很慢？<span class="chev">⌄</span></summary><div class="a">第一次翻某种语言要先下载离线语言包，点一下「译」就会开始下载，网络慢时要几分钟，之后就快了。需要电脑版 Chrome 138 及以上。</div></details>
@@ -1005,7 +1012,7 @@
 
 <div class="final reveal">
   <h2>下一条外语消息，交给 Parley</h2>
-  <p>免费基础版装上就能用；连接 AI，上下文矫正、语音、识图全都有。</p>
+  <p>Parley 不收费：免费基础版装上就能用；连接 AI，上下文矫正、语音、识图全都有，AI 费用直接付给厂商。</p>
   <div class="cta">
     <a class="btn-p" href="#install" data-link="store">免费添加到浏览器 <span class="ar">→</span></a>
     <a class="btn-s" href="#" data-link="github">在 GitHub 上查看</a>
