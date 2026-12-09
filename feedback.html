@@ -38,6 +38,7 @@ textarea:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-
 .done{text-align:center;padding:16px 0 6px;animation:in .3s ease-out}
 .done .ic{width:58px;height:58px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
 .err{color:#c0392b;font-size:13px;margin-top:10px}
+.copybox{min-height:120px;text-align:left;font-size:13px;color:var(--fg2);background:var(--bg2)}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:520px){.card{padding:22px 18px}}
@@ -76,7 +77,7 @@ var T = {
     reinstall: '重新安装 Parley',
     note: '只发出你在这页填的内容、插件版本号和界面语言给开发者。不会读取你的聊天和 API Key。',
     done_t: '谢谢，已收到', done_u: '你的反馈会直接影响下一个版本。如果哪天想回来，Parley 一直在。', done_a: '我们会认真看。留了邮箱的话，有进展会回复你。',
-    mail_t: '已打开邮件', mail_b: '在邮件里点「发送」，我们就能收到。没有弹出邮件的话，可以直接写信到 ',
+    mail_t: '已打开邮件', mail_b: '在邮件里点「发送」，我们就能收到。没有弹出邮件的话，复制下面的内容，发到 ', copy: '复制内容', copied: '已复制',
     fail: '没发出去，可能是网络问题。可以再试一次，或者', fail_mail: '改用邮件发送',
     mail_subject: 'Parley 反馈',
     u: [
@@ -97,7 +98,7 @@ var T = {
     reinstall: 'Reinstall Parley',
     note: 'Only what you type on this page, the extension version and the interface language are sent to the developer. Your chats and API keys are never read.',
     done_t: 'Thanks, we got it', done_u: 'Your feedback shapes the next version. If you ever want to come back, Parley will be here.', done_a: 'We will read it carefully. If you left an email, we will reply when there is news.',
-    mail_t: 'Your email app is open', mail_b: 'Press Send there and we will get it. If nothing opened, write to ',
+    mail_t: 'Your email app is open', mail_b: 'Press Send there and we will get it. If nothing opened, copy the text below and send it to ', copy: 'Copy text', copied: 'Copied',
     fail: 'It did not go through, probably a network problem. Try again, or', fail_mail: 'send it by email',
     mail_subject: 'Parley feedback',
     u: [
@@ -157,15 +158,28 @@ function payload() {
   var label = (list.find(function (r) { return r[0] === kind; }) || [kind, ''])[1];
   return { from: FROM, kind: kind ? kind + ' · ' + label : '', text: text.value.trim(), email: email.value.trim(), version: VER, lang: LANG };
 }
+function mailBody(p) { return [p.kind, p.text, p.email ? 'Email: ' + p.email : '', 'Parley ' + (p.version || '?') + ' · ' + p.from + ' · ' + p.lang].filter(Boolean).join('\n\n'); }
 function mailHref(p) {
-  var body = [p.kind, p.text, p.email ? 'Email: ' + p.email : '', 'Parley ' + (p.version || '?') + ' · ' + p.from + ' · ' + p.lang].filter(Boolean).join('\n\n');
+  var body = mailBody(p);
   return 'mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent(T.mail_subject) + '&body=' + encodeURIComponent(body);
 }
-function finish(byMail) {
+function finish(byMail, p) {
+  // 走邮件时：没装邮件软件的电脑点了没反应，所以把写好的内容留在页面上，可以一键复制
+  var copyBox = null;
+  if (byMail) {
+    var ta = h('textarea', { readonly: '', class: 'copybox' });
+    ta.value = mailBody(p);
+    var cb = h('button', { type: 'button', class: 'btn ghost', text: T.copy, onclick: function () {
+      ta.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).catch(function () { document.execCommand('copy'); }).then(function () { cb.textContent = T.copied; });
+    } });
+    copyBox = h('div', {}, [ta, h('div', { class: 'row', style: 'justify-content:center;margin-top:10px' }, [cb])]);
+  }
   card.replaceChildren(h('div', { class: 'done' }, [
     h('div', { class: 'ic', text: '✓' }),
     h('h1', { text: byMail ? T.mail_t : T.done_t }),
     byMail ? h('p', { class: 'lead' }, [T.mail_b, h('a', { href: 'mailto:' + SUPPORT_EMAIL, text: SUPPORT_EMAIL })]) : h('p', { class: 'lead', text: FROM === 'uninstall' ? T.done_u : T.done_a }),
+    copyBox,
     FROM === 'uninstall' && STORE_URL ? h('a', { class: 'btn ghost', href: STORE_URL, target: '_blank', rel: 'noreferrer', text: T.reinstall }) : null
   ]));
 }
@@ -173,7 +187,7 @@ function submit() {
   var p = payload();
   errBox.hidden = true;
   var ready = FORM.action && Object.keys(FORM.entry).every(function (k) { return FORM.entry[k]; });
-  if (!ready) { location.href = mailHref(p); finish(true); return; }
+  if (!ready) { location.href = mailHref(p); finish(true, p); return; }
   var fd = new URLSearchParams();
   Object.keys(FORM.entry).forEach(function (k) { fd.append(FORM.entry[k], p[k]); });
   sendBtn.disabled = true; sendBtn.textContent = T.sending;
