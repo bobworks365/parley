@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parley – Privacy Policy · 隐私政策</title>
+<style>
+  body { max-width: 760px; margin: 40px auto; padding: 0 20px; font: 15px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; color: #1f2328; }
+  h1 { font-size: 26px; margin-bottom: 4px; color: #0B5D57; }
+  h2 { font-size: 17px; margin-top: 28px; }
+  .date { color: #57606a; font-size: 13px; }
+  li { margin: 4px 0; }
+  hr { margin: 48px 0; border: 0; border-top: 1px solid #d0d7de; }
+  nav a { color: #0B5D57; margin-right: 16px; }
+  code { background: #f3f5f7; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Parley – Privacy Policy</h1>
+<p class="date">Effective date: December 7, 2026</p>
+<nav><a href="#en">English</a><a href="#zh">中文</a></nav>
+
+<section id="en">
+<p>"Parley – AI Translator for WhatsApp Web" ("Parley", "the extension") is a browser extension that helps you translate chats on WhatsApp Web (web.whatsapp.com), write replies in other languages, transcribe voice messages and read images. Parley is not affiliated with, endorsed by, or an official product of WhatsApp or Meta.</p>
+
+<h2>1. What data Parley handles</h2>
+<ul>
+  <li><b>Chat content you choose to process.</b> Only when you take an action (click "Translate", press Alt+T, press Space three times in the message box, click "Transcribe" or "Read image") or turn on "Auto-translate", Parley reads the text, audio or image of the message involved. With auto-translate on, incoming messages shown on screen are translated automatically (and your own sent messages in other languages too, if you choose that in Settings).</li>
+  <li><b>Conversation context.</b> When "Context correction" is on (it is on by default and can be turned off in Settings), a translation request also includes up to 17 nearby messages of the same chat (up to 14 before and 3 after the message) as text (voice messages and images appear as short placeholders such as "[voice message]", or as the transcript / image reading you already requested; file names may appear for attachments), so the AI can work out what words like "it" or "same as last time" mean.</li>
+  <li><b>Contact phone number and name (local-only).</b> Parley reads the chat header title and performs read-only local lookups against WhatsApp Web's own browser storage (<code>model-storage/contact</code> IndexedDB) strictly on your computer to infer the contact's country and local time zone from the country calling code (for example, +44 for the UK or +971 for the UAE). The inferred country name and local time may be included with a translation request to help the AI pick suitable wording. Phone numbers, contact names and your contact list itself are <b>never transmitted</b> to any server.</li>
+  <li><b>Voice audio capture (on demand only).</b> Only when you explicitly click "Transcribe" on a voice message, Parley captures that message's local audio blob inside your browser, converts it to 16 kHz WAV locally, and sends it to the speech-to-text AI provider you configured.</li>
+  <li><b>Reply reminders.</b> When you set a reminder on a chat, Parley stores that chat's name, its phone number if known, your optional note and the reminder time locally, so it can show a system notification at that time and bring you back to the chat. Reminders are never sent anywhere and are deleted once you open, dismiss or cancel them.</li>
+  <li><b>Your API keys and settings.</b> Stored locally in Chrome's extension storage (<code>chrome.storage.local</code>) on your computer.</li>
+  <li><b>Free Basic mode (no API key).</b> When you use Free Basic, translation runs entirely inside Chrome with its built-in on-device translation. Your messages are not sent to any AI provider, to the developer or to anyone else. The first time you translate a language, Chrome itself downloads that language's offline pack from Google; Parley does not send your messages with that download.</li>
+</ul>
+
+<h2>2. Who receives the data</h2>
+<p>The content above is sent <b>only to the AI provider you selected and configured with your own API key</b>, and <b>only when you trigger an action</b> (or when you turn on Auto-translate), in order to return a translation, transcript or image description. Supported providers include OpenAI (api.openai.com), Anthropic Claude (api.anthropic.com), Google Gemini (generativelanguage.googleapis.com), Mistral (api.mistral.ai), Groq (api.groq.com), xAI (api.x.ai), OpenRouter (openrouter.ai), Alibaba Cloud Qwen (dashscope.aliyuncs.com, dashscope-intl.aliyuncs.com), DeepSeek (api.deepseek.com), Moonshot Kimi (api.moonshot.cn / api.moonshot.ai), Zhipu GLM (open.bigmodel.cn), ByteDance Doubao (ark.cn-beijing.volces.com), Xiaomi MiMo (api.xiaomimimo.com), or a custom OpenAI-compatible address that you enter yourself (Chrome asks for your explicit permission before Parley may connect to a custom host). Data is sent over HTTPS in the request body. How each provider handles data is governed by that provider's own privacy policy and terms.</p>
+<p>Apart from that, Parley sends <b>no data to the developer or any other third party</b>. There is no Parley backend server, no telemetry, no analytics, no tracking and no advertising, and no user data is ever sold or transferred.</p>
+
+<h2>3. Where data is stored and for how long</h2>
+<ul>
+  <li>Translations, transcripts and image readings are cached in your browser so the same message is not paid for twice. You can clear the cache anytime in Settings → "Usage &amp; cost".</li>
+  <li>API keys, rules, glossary, contact settings, reply reminders and usage records (kept for 400 days) are stored only on your computer.</li>
+  <li>Exported backup files leave out API keys unless you explicitly choose to include them.</li>
+  <li>Uninstalling Parley deletes all of the data above from your browser.</li>
+</ul>
+
+<h2>4. What Parley does not do</h2>
+<ul>
+  <li>It never sends messages on your behalf. Translated replies are only placed in the message box for you to check and send yourself.</li>
+  <li>It does not read chats you have not opened, and does not open other chats by itself.</li>
+  <li>It does not use data for anything other than the features described above.</li>
+</ul>
+
+<h2>5. Open-source data &amp; libraries</h2>
+<p>Public holiday schedules are bundled offline and derived from <a href="https://github.com/commenthol/date-holidays" rel="noreferrer">date-holidays</a> (code: ISC; holiday data: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, with supplemental public holiday rules added for JO, IQ and KG). Time zone metadata and phone country-code parsing run strictly offline via <code>countries-and-timezones</code> (MIT) and <code>libphonenumber-js</code> (MIT).</p>
+
+<h2>6. Changes</h2>
+<p>If the way Parley handles data changes, this page will be updated and the change will be noted in the extension's release notes.</p>
+
+<h2>7. Contact</h2>
+<p>Questions or privacy requests: email <a href="mailto:bobworks365@gmail.com">bobworks365@gmail.com</a>.</p>
+</section>
+
+<hr>
+
+<section id="zh" lang="zh-CN">
+<h1>Parley · 隐私政策</h1>
+<p class="date">生效日期：2026 年 12 月 7 日</p>
+<p>「Parley – WhatsApp 网页版 AI 翻译助手」（下称「本插件」）是一个浏览器扩展，在 WhatsApp 网页版（web.whatsapp.com）里帮你翻译聊天、用别的语言写回复、把语音转成文字、看懂图片。本插件不是 WhatsApp 或 Meta 的官方产品，和它们没有关联。</p>
+
+<h2>一、本插件会处理哪些数据</h2>
+<ul>
+  <li><b>你要处理的聊天内容</b>：只在你主动操作时（点「译」、按 Alt+T、在输入框连按三个空格、点「转文字」「识图」），或打开「自动翻译」后，读取对应那条消息的文字、语音或图片。打开「自动翻译」后，屏幕上显示的对方消息会被自动翻译（如果你在设置里选了，也包括你自己发的外语消息）。</li>
+  <li><b>上下文</b>：打开「上下文语境矫正」时（默认打开，可在设置页关掉），翻译请求里会附带同一个聊天里前后最多 17 条消息（前 14 条、后 3 条）的文字（语音、图片用「[voice message]」这类简短占位，或者你之前已经转写 / 识图得到的文字；附件可能带文件名），让 AI 判断「它」「上次那个」指什么。</li>
+  <li><b>联系人号码和名字（仅限本机）</b>：本插件会读取聊天标题，并在你本机浏览器内以只读方式查询 WhatsApp 网页版自己的本地存储（<code>model-storage/contact</code> IndexedDB），仅用于按国际区号推算对方所在国家与时区（例如 +44 为英国、+971 为阿联酋）。翻译时可能附带推算出的国家名与当地时间帮助模型选词，但电话号码、联系人姓名及通讯录本身<b>绝不会上传</b>至任何服务器。</li>
+  <li><b>语音音频读取（仅在主动点击时）</b>：仅当你主动点击语音消息下的「转文字」时，本插件才会在浏览器本机捕获该条语音的音频数据，在本地转为 16 kHz WAV 后发给你配置的语音识别服务商。</li>
+  <li><b>回复提醒</b>：你在某个聊天上设提醒时，本插件会在本机保存这个聊天的名字、号码（认得出时）、你写的备注和提醒时间，用来到点弹系统通知、点一下回到这个聊天。提醒不会发到任何地方，打开、关掉或取消后就删除。</li>
+  <li><b>你填的 API Key 和设置</b>：仅保存在你这台电脑的浏览器扩展存储（<code>chrome.storage.local</code>）中。</li>
+  <li><b>免费基础版（不填 API Key）</b>：用免费基础版时，翻译完全在 Chrome 里用浏览器自带的离线翻译完成，你的消息不会发给任何 AI 服务商、开发者或其他人。第一次翻某种语言时，Chrome 会自己从 Google 下载这个语言的离线语言包，下载时不会带上你的消息。</li>
+</ul>
+
+<h2>二、数据发给谁</h2>
+<p>上面的内容<b>仅在你主动操作时</b>（或打开「自动翻译」后）发给<b>你自己在设置页选择并填写了 API Key 的 AI 服务商</b>，用来返回翻译、转写或识图结果。支持 OpenAI、Anthropic Claude、Google Gemini、Mistral、Groq、xAI、OpenRouter、通义千问、DeepSeek、Kimi、智谱 GLM、豆包、小米 MiMo，以及你自己填写的 OpenAI 兼容接口地址（连接自定义地址前 Chrome 会先征求你的明确同意）。数据通过 HTTPS 在请求正文中发送，各服务商对数据的处理适用其各自的隐私政策和条款。</p>
+<p>除此之外，本插件<b>不会</b>把任何数据发给开发者或其他第三方：没有开发者后台服务器，不做遥测统计、不追踪、不放广告，不出售或转让任何用户数据。</p>
+
+<h2>三、数据存在哪里、存多久</h2>
+<ul>
+  <li>翻译、语音转写、识图结果缓存在本机浏览器里，避免重复花钱。可以随时在设置页「用量与花费」里清空。</li>
+  <li>API Key、规则、术语、联系人设置、回复提醒、用量记录（保留 400 天）都只存在本机。</li>
+  <li>导出的备份文件默认不带 API Key，除非你主动勾选。</li>
+  <li>卸载本插件时，浏览器会删除以上所有数据。</li>
+</ul>
+
+<h2>四、本插件不会做的事</h2>
+<ul>
+  <li>不会替你发送任何消息。翻译好的回复只放进输入框，由你自己检查后发送。</li>
+  <li>不会读取你没有打开的聊天，也不会自己打开别的聊天。</li>
+  <li>不会把数据用于上面说明以外的用途。</li>
+</ul>
+
+<h2>五、开源数据与组件</h2>
+<p>离线节假日数据衍生自开源项目 <a href="https://github.com/commenthol/date-holidays" rel="noreferrer">date-holidays</a>（代码遵循 ISC 协议，节日数据遵循 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a> 协议，本插件额外补充了约旦、伊拉克、吉尔吉斯斯坦主要法定假日）；时区和号码区号解析均离线运行于 <code>countries-and-timezones</code>（MIT）与 <code>libphonenumber-js</code>（MIT）。</p>
+
+<h2>六、变更</h2>
+<p>如果数据处理方式有变化，会更新本页面并在插件更新说明里写明。</p>
+
+<h2>七、联系方式</h2>
+<p>如有隐私相关问题，请发邮件到 <a href="mailto:bobworks365@gmail.com">bobworks365@gmail.com</a>。</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parley</title>
+<style>
+:root{--brand:#0B5D57;--brand-2:#12877D;--brand-soft:#E5F2F0;--fg:#1b1f23;--fg2:#4a5560;--fg3:#7b8691;--bg:#fff;--bg2:#f5f7f8;--line:#e3e8ec;--ok:#16794a;--ok-soft:#e6f4ec}
+@media (prefers-color-scheme:dark){:root{--brand:#2BA597;--brand-2:#3CC2B2;--brand-soft:#123B37;--fg:#e8ecef;--fg2:#b4bec7;--fg3:#87929c;--bg:#1a1e22;--bg2:#121518;--line:#2c3339;--ok:#4cc38a;--ok-soft:#163226}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:radial-gradient(1000px 420px at 50% -10%,var(--brand-soft),transparent 70%),var(--bg2);min-height:100vh;display:flex;justify-content:center;padding:40px 18px 60px}
+main{width:100%;max-width:620px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+header svg{width:34px;height:34px}
+header b{font-size:17px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+h1{font-size:23px;margin:0 0 6px;line-height:1.35}
+.lead{color:var(--fg2);margin:0 0 20px}
+.q{font-weight:600;margin:18px 0 8px}
+.reasons{display:flex;flex-wrap:wrap;gap:8px}
+.reasons button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.reasons button:hover{border-color:var(--brand)}
+.reasons button[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tip{margin-top:14px;border-radius:12px;background:var(--brand-soft);padding:12px 14px;font-size:14px;color:var(--fg);animation:in .25s ease-out}
+.tip b{display:block;color:var(--brand);margin-bottom:2px}
+.tip a{color:var(--brand);font-weight:600}
+textarea,input{width:100%;font:inherit;font-size:14px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.row{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.sp{flex:1}
+.btn{font:inherit;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:11px;padding:9px 20px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--brand-2);border-color:var(--brand-2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:var(--bg);color:var(--fg);border-color:var(--line);font-weight:500}
+.small{font-size:12.5px;color:var(--fg3);margin:14px 0 0}
+.done{text-align:center;padding:16px 0 6px;animation:in .3s ease-out}
+.done .ic{width:58px;height:58px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
+.err{color:#c0392b;font-size:13px;margin-top:10px}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 128 128" aria-hidden="true"><path d="M34 14h60a24 24 0 0 1 24 24v34a24 24 0 0 1-24 24H58l-22 17c-3 2.3-6 .8-6-2.8V95.6A24 24 0 0 1 10 72V38a24 24 0 0 1 24-24z" fill="#0B5D57"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M24 70h80" stroke-width="7"/><path d="M44 80V34M84 80V34" stroke-width="7"/><path d="M26 64C34 56 40 44 44 34Q64 64 84 34C88 44 94 56 102 64" stroke-width="4.5"/><path d="M54 70V50M64 70V53M74 70V50" stroke-width="3.5"/></g></svg>
+    <b>Parley</b>
+  </header>
+  <div class="card" id="card"></div>
+</main>
+<script>
+// ===== 配置 =====
+// Google 表单：action 填表单的 formResponse 地址，entry 填每个问题的 entry.数字（从表单「获取预填链接」里拿）。
+// 没填好之前，「发送」会改成打开邮件，发到隐私政策里公开的支持邮箱。
+var FORM = {
+  action: '',
+  entry: { from: '', kind: '', text: '', email: '', version: '', lang: '' }
+};
+var SUPPORT_EMAIL = 'bobworks365@gmail.com';
+var STORE_URL = ''; // 上架后填商店链接，卸载页会显示「重新安装」
+
+var P = new URLSearchParams(location.search);
+var FROM = P.get('from') === 'uninstall' ? 'uninstall' : 'app';
+var LANG = P.get('lang') === 'zh' || P.get('lang') === 'en' ? P.get('lang') : (/^zh/i.test(navigator.language) ? 'zh' : 'en');
+var VER = (P.get('v') || '').replace(/[^\d.]/g, '').slice(0, 20);
+
+var T = {
+  zh: {
+    title_u: 'Parley 已卸载', lead_u: '很遗憾看到你离开。花 10 秒告诉我们原因，我们会认真看每一条。',
+    title_a: '给 Parley 提建议', lead_a: '遇到问题、想要新功能，都可以写在这里。我们会认真看每一条。',
+    q_u: '为什么卸载？', q_a: '想说的是？', more: '还想说点什么？（可选）', more_ph: '比如：哪里不好用、哪条翻得不对、希望加什么功能……',
+    email: '想收到回复的话，留个邮箱（可选）', send: '发送', sending: '正在发送…', skip: '不填了',
+    reinstall: '重新安装 Parley',
+    note: '只发出你在这页填的内容、插件版本号和界面语言给开发者。不会读取你的聊天和 API Key。',
+    done_t: '谢谢，已收到', done_u: '你的反馈会直接影响下一个版本。如果哪天想回来，Parley 一直在。', done_a: '我们会认真看。留了邮箱的话，有进展会回复你。',
+    mail_t: '已打开邮件', mail_b: '在邮件里点「发送」，我们就能收到。没有弹出邮件的话，可以直接写信到 ',
+    fail: '没发出去，可能是网络问题。可以再试一次，或者', fail_mail: '改用邮件发送',
+    mail_subject: 'Parley 反馈',
+    u: [
+      ['bad', '翻译不准', '试试「上下文矫正」', '它会参考前后的聊天，把「那个 / 上次说的」译准；常用的产品名可以加进「术语库」，以后都按你的叫法翻。'],
+      ['setup', '设置太麻烦', '不填 Key 也能用', '新手引导里选「免费基础版」，用浏览器离线翻译，不用注册任何服务。'],
+      ['cost', '担心 API 费用', '有免费的用法', 'Gemini、Groq、智谱（glm-4.7-flash）有每天的免费额度；翻一条消息通常不到 1 分钱。'],
+      ['bug', '有 bug / 和 WhatsApp 冲突', '告诉我们哪里坏了', '写一下在哪个页面、做了什么、看到了什么，我们会优先修。'],
+      ['nouse', '用不上了', '', ''],
+      ['other', '换了别的工具 / 其他', '', '']
+    ],
+    a: [['bug', '出问题了'], ['idea', '想要新功能'], ['bad', '翻译不准'], ['other', '其他']]
+  },
+  en: {
+    title_u: 'Parley has been removed', lead_u: 'Sorry to see you go. Tell us why in 10 seconds. We read every answer.',
+    title_a: 'Send feedback on Parley', lead_a: 'Found a problem or want a feature? Write it here. We read every message.',
+    q_u: 'Why did you remove it?', q_a: 'What is it about?', more: 'Anything else? (optional)', more_ph: 'For example: what was hard to use, which translation was wrong, what you would like added…',
+    email: 'Leave an email if you would like a reply (optional)', send: 'Send', sending: 'Sending…', skip: 'Skip',
+    reinstall: 'Reinstall Parley',
+    note: 'Only what you type on this page, the extension version and the interface language are sent to the developer. Your chats and API keys are never read.',
+    done_t: 'Thanks, we got it', done_u: 'Your feedback shapes the next version. If you ever want to come back, Parley will be here.', done_a: 'We will read it carefully. If you left an email, we will reply when there is news.',
+    mail_t: 'Your email app is open', mail_b: 'Press Send there and we will get it. If nothing opened, write to ',
+    fail: 'It did not go through, probably a network problem. Try again, or', fail_mail: 'send it by email',
+    mail_subject: 'Parley feedback',
+    u: [
+      ['bad', 'Translations were not accurate', 'Try context correction', 'It reads the messages around it to get “that one” or “the last order” right. Add your product names to the glossary and they are always translated your way.'],
+      ['setup', 'Setup was too much work', 'It works without a key', 'Pick the free basic mode in the setup guide. It uses the browser’s offline translator, no sign-up needed.'],
+      ['cost', 'Worried about API costs', 'There are free options', 'Gemini, Groq and Zhipu (glm-4.7-flash) have free daily quotas, and one message usually costs less than a cent.'],
+      ['bug', 'Bugs or conflicts with WhatsApp', 'Tell us what broke', 'Write which page, what you did and what you saw. We fix these first.'],
+      ['nouse', 'I no longer need it', '', ''],
+      ['other', 'Switched to another tool / other', '', '']
+    ],
+    a: [['bug', 'Something is broken'], ['idea', 'Feature request'], ['bad', 'Translation quality'], ['other', 'Other']]
+  }
+}[LANG];
+
+document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+document.title = (FROM === 'uninstall' ? T.title_u : T.title_a) + ' · Parley';
+
+function h(tag, props, kids) {
+  var el = document.createElement(tag);
+  for (var k in props || {}) {
+    if (k === 'text') el.textContent = props[k];
+    else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), props[k]);
+    else el.setAttribute(k, props[k]);
+  }
+  (kids || []).forEach(function (c) { if (c) el.append(c); });
+  return el;
+}
+
+var card = document.getElementById('card');
+var kind = '';
+var list = FROM === 'uninstall' ? T.u : T.a;
+var tipBox = h('div');
+var reasons = h('div', { class: 'reasons', role: 'group' }, list.map(function (r) {
+  return h('button', { type: 'button', 'aria-pressed': 'false', 'data-k': r[0], text: r[1], onclick: function () { pick(r); } });
+}));
+var text = h('textarea', { placeholder: T.more_ph, maxlength: '2000' });
+var email = h('input', { type: 'email', placeholder: 'name@example.com', maxlength: '120', autocomplete: 'email' });
+var sendBtn = h('button', { type: 'button', class: 'btn', text: T.send, onclick: submit });
+var errBox = h('div', { class: 'err', hidden: '' });
+
+function pick(r) {
+  kind = r[0];
+  reasons.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === kind)); });
+  tipBox.replaceChildren();
+  // 卸载页：选了原因，就给一个能解决这个问题的办法（留人），并在有商店链接时给「重新安装」
+  if (FROM === 'uninstall' && r[2]) {
+    var tip = h('div', { class: 'tip' }, [h('b', { text: r[2] }), document.createTextNode(r[3])]);
+    if (STORE_URL && kind !== 'bug') tip.append(' ', h('a', { href: STORE_URL, target: '_blank', rel: 'noreferrer', text: T.reinstall + ' →' }));
+    tipBox.append(tip);
+  }
+  updateBtn();
+}
+function updateBtn() { sendBtn.disabled = !kind && !text.value.trim(); }
+text.addEventListener('input', updateBtn);
+
+function payload() {
+  var label = (list.find(function (r) { return r[0] === kind; }) || [kind, ''])[1];
+  return { from: FROM, kind: kind ? kind + ' · ' + label : '', text: text.value.trim(), email: email.value.trim(), version: VER, lang: LANG };
+}
+function mailHref(p) {
+  var body = [p.kind, p.text, p.email ? 'Email: ' + p.email : '', 'Parley ' + (p.version || '?') + ' · ' + p.from + ' · ' + p.lang].filter(Boolean).join('\n\n');
+  return 'mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent(T.mail_subject) + '&body=' + encodeURIComponent(body);
+}
+function finish(byMail) {
+  card.replaceChildren(h('div', { class: 'done' }, [
+    h('div', { class: 'ic', text: '✓' }),
+    h('h1', { text: byMail ? T.mail_t : T.done_t }),
+    byMail ? h('p', { class: 'lead' }, [T.mail_b, h('a', { href: 'mailto:' + SUPPORT_EMAIL, text: SUPPORT_EMAIL })]) : h('p', { class: 'lead', text: FROM === 'uninstall' ? T.done_u : T.done_a }),
+    FROM === 'uninstall' && STORE_URL ? h('a', { class: 'btn ghost', href: STORE_URL, target: '_blank', rel: 'noreferrer', text: T.reinstall }) : null
+  ]));
+}
+function submit() {
+  var p = payload();
+  errBox.hidden = true;
+  var ready = FORM.action && Object.keys(FORM.entry).every(function (k) { return FORM.entry[k]; });
+  if (!ready) { location.href = mailHref(p); finish(true); return; }
+  var fd = new URLSearchParams();
+  Object.keys(FORM.entry).forEach(function (k) { fd.append(FORM.entry[k], p[k]); });
+  sendBtn.disabled = true; sendBtn.textContent = T.sending;
+  // Google 表单不回跨域结果（no-cors），请求发出去就算成功；断网时 fetch 会报错
+  fetch(FORM.action, { method: 'POST', mode: 'no-cors', body: fd }).then(function () { finish(false); }, function () {
+    sendBtn.disabled = false; sendBtn.textContent = T.send;
+    errBox.replaceChildren(T.fail + ' ', h('a', { href: mailHref(p), text: T.fail_mail }));
+    errBox.hidden = false;
+  });
+}
+
+card.append(
+  h('h1', { text: FROM === 'uninstall' ? T.title_u : T.title_a }),
+  h('p', { class: 'lead', text: FROM === 'uninstall' ? T.lead_u : T.lead_a }),
+  h('div', { class: 'q', text: FROM === 'uninstall' ? T.q_u : T.q_a }),
+  reasons, tipBox,
+  h('div', { class: 'q', text: T.more }), text,
+  h('div', { class: 'q', text: T.email }), email,
+  errBox,
+  h('div', { class: 'row' }, [h('span', { class: 'sp' }), sendBtn]),
+  h('p', { class: 'small', text: T.note })
+);
+updateBtn();
+</script>
+</body>
+</html>
