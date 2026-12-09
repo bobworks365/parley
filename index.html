@@ -6,7 +6,7 @@
 <title>Parley · WhatsApp 网页版的 AI 翻译助手</title>
 <meta name="description" content="Parley 是 WhatsApp 网页版的 AI 助手：把对方的外语消息翻成你的语言，读懂上下文把意思译准，帮你用对方的语言回复，还能转写语音、看懂图片。它不会替你发消息。">
 <meta property="og:title" content="Parley · WhatsApp 网页版的 AI 翻译助手">
-<meta property="og:description" content="看懂每一句外语消息，用对方的语言回复。上下文矫正、三空格翻译、对方当地时间、语音转文字、识图。">
+<meta property="og:description" content="看懂每一句外语消息，用对方的语言回复。上下文矫正、三空格翻译、对方当地时间、AI 提取客户待办、语音转文字、识图。">
 <style>
   :root{
     --paper:#FAF9F5; --paper-2:#F0EEE6; --card:#FFFFFF; --ink:#1F1E1D; --ink-2:#3D3A35; --muted:#716D64;
@@ -293,6 +293,35 @@
   .msgline .who{display:block;font-size:11px;color:var(--muted)}
   .msgline .t{display:block;color:var(--sky-d);font-size:13px;margin-top:3px;padding-top:3px;border-top:1px dashed var(--line)}
   #d5 .notif{top:64px}
+  /* demo 7: to-dos */
+  .d7bell .d7n{position:absolute;right:-5px;top:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--clay);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  .d7bell .d7n.show{transform:scale(1)}
+  .d7chat{display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .d7chat .cl{max-width:86%;border-radius:10px;padding:5px 10px;background:var(--paper)}
+  .d7chat .cl.me{align-self:flex-end;background:var(--clay-bg)}
+  .d7chat .cl .t{display:block;font-size:12px;color:var(--clay-d);margin-top:2px;padding-top:2px;border-top:1px dashed var(--line)}
+  .fpan{font-size:13px;min-height:286px}
+  .fpan .fh{padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .fpan .th{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .fpan .pull{color:var(--cd);font-weight:700;cursor:pointer;user-select:none;border-radius:6px;padding:0 4px}
+  .fpan .ext{display:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 10px;margin:6px 0}
+  .fpan .ext.show{display:block;animation:fin .25s ease}
+  .fpan .ext .res{display:none}.fpan .ext.done .res{display:block}.fpan .ext.done .busy{display:none}
+  .fpan .busy{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12.5px}
+  .fpan .sum{color:var(--muted);font-size:12px;margin-bottom:3px}
+  .fpan label{display:flex;gap:7px;align-items:center;padding:2px 0;cursor:pointer}
+  .fpan label input{accent-color:var(--clay);margin:0}
+  .fpan .eb{display:flex;justify-content:flex-end;gap:6px;margin-top:5px}
+  .fpan .b2{font-size:12px;border:1px solid var(--line-2);background:#fff;border-radius:7px;padding:1px 10px;cursor:pointer;user-select:none}
+  .fpan .b2.add{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+  .fpan .b2.add.off{opacity:.5;pointer-events:none}
+  .fpan .tl{display:flex;flex-direction:column;gap:2px;margin:4px 0}
+  .fpan .ti{display:flex;gap:7px;align-items:center;animation:fin .3s ease both;cursor:pointer}
+  .fpan .ti input{accent-color:var(--clay);margin:0}
+  .fpan .ti.dn span{text-decoration:line-through;color:var(--muted)}
+  .fpan .tin{border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--muted);font-size:12px;margin-top:4px}
+  #d7 .toast{bottom:46px}
+  @keyframes fin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   /* demo 4: voice + image */
   .voice{display:flex;align-items:center;gap:10px}
   .play{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:11px;flex:none;cursor:pointer;border:0}
@@ -518,7 +547,7 @@
   <div>
     <span class="ver-badge"><b>v1.0</b>WhatsApp 网页版 · Chrome / Edge 插件</span>
     <h1>和外语客户聊天，<br><em>像说母语一样。</em></h1>
-    <p class="sub">Parley 是 WhatsApp 网页版的 AI 助手：把对方的外语消息翻成你的语言，读懂上下文把意思译准，帮你用对方的语言回复，还能转写语音、看懂图片。</p>
+    <p class="sub">Parley 是 WhatsApp 网页版的 AI 助手：把对方的外语消息翻成你的语言，读懂上下文把意思译准，帮你用对方的语言回复，还能从聊天里提取待办、转写语音、看懂图片。</p>
     <div class="cta">
       <a class="btn-p" href="#install" data-link="store">免费添加到浏览器 <span class="ar">→</span></a>
       <a class="btn-s" href="#features">看看能做什么</a>
@@ -661,10 +690,10 @@
         <h3>现在不方便回？<br><mark>点小铃铛，到点提醒你</mark></h3>
         <p class="desc">聊天头部名字旁边有个小铃铛。客户在半夜、在放假，或者你手头正忙，设个提醒，就不会忘了回。</p>
         <ul class="points">
-          <li>选<b>1 / 2 / 4 小时后</b>、<b>明早 9:00</b>、<b>对方上班时</b>，或自己填几小时，还能写一句备注</li>
+          <li>选<b>1 / 2 / 4 小时后</b>、<b>明早 9:00</b>、<b>对方上班时</b>，或者挑一个具体的日期时间</li>
           <li>到点弹一条<b>系统通知</b>，点它直接回到这个聊天；「1 小时后再提醒」可以往后推</li>
           <li>工具栏 Parley 图标上的<b>数字</b>是到点还没处理的提醒，点开能看全部、打开或取消</li>
-          <li>每个聊天最多一条，新设的替换旧的</li>
+          <li>你回复了对方，提醒<b>自动完成</b>，不用手动去关</li>
         </ul>
       </div>
       <div class="demo" id="d5">
@@ -703,11 +732,56 @@
       </div>
     </article>
 
-    <!-- 05 voice + image -->
-    <article class="hl sky reveal">
+    <!-- 05 to-dos -->
+    <article class="hl clay reveal">
       <div class="txt">
         <span class="bignum">05</span>
-        <span class="badge"><b>05</b>语音转文字 · 识图</span>
+        <span class="badge"><b>05</b>客户待办 · AI 提取<span class="new">新</span></span>
+        <h3>聊完一大段，<br><mark>AI 帮你列出还要做的事</mark></h3>
+        <p class="desc">点名字旁边的小铃铛打开「跟进」，按「从聊天提取」：AI 读最近的聊天，把你答应客户的、客户要你做的，整理成一条条待办。你勾选后才加入，不会乱加。</p>
+        <ul class="points">
+          <li>已经在清单里的<b>不重复列</b>；数量、型号、日期<b>原样保留</b></li>
+          <li>每个客户可以记很多条待办和备注，<b>写了就存</b>，点文字直接改</li>
+          <li>铃铛旁边显示<b>还有几件没做</b>；回复提醒到点时，一起提示没做完的事</li>
+          <li>只在你点的时候才读聊天，用的是你自己连接的 AI</li>
+        </ul>
+      </div>
+      <div class="demo" id="d7">
+        <span class="live">演示</span>
+        <div class="mock"><div class="chathead"><div class="av"></div><div><div style="font-weight:600">Ahmed</div><span class="tb"><i class="dot" style="background:var(--g)"></i><span class="num-t">周三 10:24</span> · 阿联酋 · 上班中</span></div>
+          <button class="bellbtn d7bell" aria-label="跟进"><svg class="isvg" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="d7n"></span></button></div></div>
+        <div class="mock d7chat">
+          <div class="cl them">Can you quote 200 units of the AP-6 model?<span class="t">AP-6 型号 200 台能报个价吗？</span></div>
+          <div class="cl me">Sure, I'll send the quotation today.</div>
+          <div class="cl them">Also 2 samples to Dubai, and please confirm the delivery date.<span class="t">另外寄 2 台样品到迪拜，再确认一下交期。</span></div>
+        </div>
+        <div class="mock fpan">
+          <div class="fh"><b>跟进 Ahmed</b></div>
+          <div class="th"><span class="d7cnt">待办</span><span class="pull">从聊天提取</span></div>
+          <div class="ext">
+            <div class="busy"><span class="spin"></span>AI 正在读最近的聊天…</div>
+            <div class="res">
+              <div class="sum">最近在聊：AP-6 报价、样品和交期</div>
+              <label><input type="checkbox" checked><span>发 AP-6 × 200 台的报价单</span></label>
+              <label><input type="checkbox" checked><span>寄 2 台样品到迪拜</span></label>
+              <label><input type="checkbox" checked><span>确认交期</span></label>
+              <div class="eb"><span class="b2 cancel">取消</span><span class="b2 add">加入待办（3）</span></div>
+            </div>
+          </div>
+          <div class="tl"></div>
+          <div class="tin">加一条待办或备注，回车保存</div>
+        </div>
+        <div class="toast"></div>
+        <div class="ctrl"><span class="hint">点「从聊天提取」自己试，可以取消勾选</span><button class="resume">↻ 继续自动演示</button></div>
+        <div class="cur"></div>
+      </div>
+    </article>
+
+    <!-- 06 voice + image -->
+    <article class="hl sky reveal">
+      <div class="txt">
+        <span class="bignum">06</span>
+        <span class="badge"><b>06</b>语音转文字 · 识图</span>
         <h3>对方发<mark>语音</mark>、发<mark>图片</mark>，<br>也能看懂</h3>
         <p class="desc">语音消息下面点「转文字」，图片下面点「识图」，只在你点的时候才处理。</p>
         <ul class="points">
@@ -801,6 +875,7 @@
         <li class="off"><span class="m n">—</span>上下文语境矫正</li>
         <li class="off"><span class="m n">—</span>三空格的「换一个 / 按要求改」</li>
         <li class="off"><span class="m n">—</span>场景规则和术语库</li>
+        <li class="off"><span class="m n">—</span>从聊天提取待办</li>
         <li class="off"><span class="m n">—</span>语音转文字、识图</li>
         <li class="off"><span class="m n">—</span>乌兹别克语、哈萨克语、斯瓦希里语等小语种</li>
       </ul>
@@ -817,6 +892,7 @@
         <li><span class="m y">✓</span>上下文语境矫正</li>
         <li><span class="m y">✓</span>三空格的「换一个 / 按要求改」</li>
         <li><span class="m y">✓</span>场景规则和术语库</li>
+        <li><span class="m y">✓</span>从聊天提取待办</li>
         <li><span class="m y">✓</span>语音转文字、识图</li>
         <li><span class="m y">✓</span>小语种</li>
       </ul>
@@ -1167,6 +1243,34 @@ var LINKS = {
     rCancel.addEventListener('click',function(){ api.take(); clearAll('已取消提醒') });
   })();
 
+  /* ---------- demo 7: to-dos extracted from chat ---------- */
+  (function(){
+    var D=$('#d7'), pull=$('.pull',D), ext=$('.ext',D), boxes=$$('.res input',D), add=$('.add',D), cancel=$('.cancel',D),
+        tl=$('.tl',D), cnt=$('.d7cnt',D), n=$('.d7n',D), toast=$('.toast',D), tTimer, api;
+    function say(m){ toast.textContent=m; toast.classList.add('show'); clearTimeout(tTimer); tTimer=setTimeout(function(){toast.classList.remove('show')},1900) }
+    function count(){ var k=boxes.filter(function(b){return b.checked}).length; add.textContent='加入待办（'+k+'）'; add.classList.toggle('off',!k) }
+    function openN(){ return $$('.ti',D).filter(function(x){return !x.classList.contains('dn')}).length }
+    function badge(){ var k=openN(); cnt.textContent=k?'待办 · '+k:'待办'; n.textContent=k; n.classList.toggle('show',k>0) }
+    function hideExt(){ ext.classList.remove('show'); ext.classList.remove('done') }
+    function reset(){ hideExt(); boxes.forEach(function(b){b.checked=true}); count(); tl.innerHTML=''; badge(); toast.classList.remove('show') }
+    function item(text){ var d=document.createElement('label'); d.className='ti'; var c=document.createElement('input'); c.type='checkbox'; var s=document.createElement('span'); s.textContent=text;
+      c.addEventListener('change',function(){ api.take(); d.classList.toggle('dn',c.checked); badge() }); d.appendChild(c); d.appendChild(s); return d }
+    function commit(){ var k=0; boxes.forEach(function(b){ if(b.checked){ tl.appendChild(item(b.nextElementSibling.textContent)); k++ } }); hideExt(); badge(); say('已加入 '+k+' 件待办') }
+    async function extract(c){ tl.innerHTML=''; badge(); boxes.forEach(function(b){b.checked=true}); count(); ext.classList.remove('done'); ext.classList.add('show'); await c.sleep(1300); ext.classList.add('done') }
+    api=makeDemo(D,async function(c){
+      reset(); await c.sleep(1000);
+      await c.move(pull); await c.click(pull); await extract(c); await c.sleep(1200);
+      await c.move(boxes[1]); await c.click(boxes[1].parentNode); boxes[1].checked=false; count(); await c.sleep(700);
+      await c.move(add); await c.click(add); commit(); await c.sleep(1300);
+      var first=$('.ti input',D); await c.move(first); await c.click(first.parentNode); first.checked=true; first.parentNode.classList.add('dn'); badge();
+      c.hideCur(); await c.sleep(2800);
+    },reset);
+    pull.addEventListener('click',function(){ api.run(extract) });
+    boxes.forEach(function(b){ b.addEventListener('change',function(){ api.take(); count() }) });
+    add.addEventListener('click',function(){ api.take(); commit() });
+    cancel.addEventListener('click',function(){ api.take(); hideExt() });
+  })();
+
   /* ---------- demo 4: voice + image ---------- */
   (function(){
     var D=$('#d6'), wave=$('.wave',D), play=$('.play',D), vt=$('.vt',D), bv=$('.bt-v',D), n3=$('.note3',D), orig=$('.orig',D), tr=$('.tr',D),
@@ -1195,7 +1299,7 @@ var LINKS = {
     cp.addEventListener('click',function(){ api.run(async function(c){ if(!kv[0].classList.contains('show')) await recognize(c); doCopy() }) });
   })();
 
-  ['#d1','#d2','#d3','#d5','#d6'].forEach(function(sel){ var D=$(sel); if(!reduce) D.querySelector('.resume').click(); else D.classList.add('manual') });
+  ['#d1','#d2','#d3','#d5','#d7','#d6'].forEach(function(sel){ var D=$(sel); if(!reduce) D.querySelector('.resume').click(); else D.classList.add('manual') });
 })();
 </script>
 </body>
