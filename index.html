@@ -569,7 +569,7 @@
           <svg class="bell isvg" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div>
         <div class="wa-body">
           <div class="hb me">We have the AB-1234 switch in stock.<span class="tick">✓✓</span></div>
-          <div class="hb">Does it support PoE? Send me the price.<span class="t"><mark>这款交换机</mark>支持 PoE 吗？把价格发我。<span class="fx">根据上下文矫正了 1 处</span></span></div>
+          <div class="hb">Does it support PoE? Send me the price.<span class="t"><mark>这款交换机</mark>支持 PoE 吗？把价格发我。<span class="fx">根据上文矫正 1 处</span></span></div>
           <div class="hb me">Yes, 48 ports with PoE+. Price list attached.<span class="tick">✓✓</span></div>
         </div>
         <div class="wa-input"><div class="f">用你的语言写，连按 <kbd>空格</kbd><kbd>空格</kbd><kbd>空格</kbd> 翻成对方的语言</div></div>
@@ -605,10 +605,12 @@
         <p class="desc">逐句直译最容易在代词和省略上出错。Parley 翻译时会参考前后的聊天记录，把要看上下文的词译准。</p>
         <ul class="points">
           <li>改过的词有<b>底色</b>，鼠标放上去能看到原来的直译和改的原因</li>
-          <li>「根据上下文矫正了 N 处」点开，是每处改动的清单</li>
+          <li>「根据上文矫正 N 处」点开，每处改动都写着<b>依据是聊天里哪句原话</b>，点一下跳到那条消息</li>
           <li>只有聊天里有原话能证明直译不对时才改；单纯润色不算矫正，不会给你凑数</li>
           <li>觉得改得不对：<b>「看直译」</b>对比，或<b>「撤销矫正」</b>直接显示直译</li>
           <li><b>数字、价格、型号、日期不会被改</b></li>
+          <li>没改的译文末尾标「对照上文 N 条」：它一直在读上下文</li>
+          <li>对方在要你做什么时，多一行<b>「对方想要」</b>和建议的待办，一键加入</li>
         </ul>
       </div>
       <div class="demo" id="d1">
@@ -619,7 +621,7 @@
             <div><span class="yi">译</span></div>
             <div class="trw">
               <div class="trt"><span class="t-fixed"><span class="fix">这款交换机</span>支持 PoE 吗？请把价格发给我。</span><span class="t-direct" style="display:none">它支持 PoE 吗？请把价格发给我。</span></div>
-              <div class="fixbar"><span class="cnt">根据上下文矫正了 1 处</span><span class="lnk see">看直译</span><span class="lnk undo">撤销矫正</span></div>
+              <div class="fixbar"><span class="cnt">根据上文矫正 1 处</span><span class="lnk see">看直译</span><span class="lnk undo">撤销矫正</span></div>
             </div>
             <div class="tip">直译：<b>它</b><br>根据上文，「it」指你刚说的 <b>AB-1234 交换机</b></div>
           </div>
@@ -1128,7 +1130,7 @@ var LINKS = {
         see=$('.see',D), undo=$('.undo',D), cnt=$('.cnt',D), tip=$('.tip',D);
     var mode='fixed', undone=false;
     function show(m){ mode=m; fixed.style.display=m==='fixed'?'':'none'; direct.style.display=m==='direct'?'':'none'; see.textContent=m==='fixed'?'看直译':'看矫正'; }
-    function reset(){ trw.classList.remove('show'); yi.style.display=''; tip.classList.remove('show'); undone=false; cnt.textContent='根据上下文矫正了 1 处'; undo.textContent='撤销矫正'; see.style.display=''; show('fixed') }
+    function reset(){ trw.classList.remove('show'); yi.style.display=''; tip.classList.remove('show'); undone=false; cnt.textContent='根据上文矫正 1 处'; undo.textContent='撤销矫正'; see.style.display=''; show('fixed') }
     async function translate(c){ yi.style.display='none'; trw.classList.add('show'); fixed.style.display='none'; direct.style.display='none';
       var sh=document.createElement('span'); sh.className='shim'; trw.insertBefore(sh,trw.firstChild); $('.fixbar',D).style.visibility='hidden';
       await c.sleep(1000); sh.remove(); $('.fixbar',D).style.visibility=''; show(undone?'direct':'fixed') }
@@ -1145,7 +1147,7 @@ var LINKS = {
     see.addEventListener('click',function(){ api.take(); if(undone) return; show(mode==='fixed'?'direct':'fixed') });
     undo.addEventListener('click',function(){ api.take(); undone=!undone;
       if(undone){ show('direct'); cnt.textContent='已撤销矫正，显示直译'; undo.textContent='恢复矫正'; see.style.display='none' }
-      else { show('fixed'); cnt.textContent='根据上下文矫正了 1 处'; undo.textContent='撤销矫正'; see.style.display='' } });
+      else { show('fixed'); cnt.textContent='根据上文矫正 1 处'; undo.textContent='撤销矫正'; see.style.display='' } });
   })();
 
   /* ---------- demo 2: triple space ---------- */
